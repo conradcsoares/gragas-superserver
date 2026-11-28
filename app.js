@@ -293,10 +293,11 @@ function viewTabs() {
 }
 
 function viewLadder() {
-  const { ladder } = S.stats, region = S.data.settings.region;
+  // On the birthday, the birthday player sits only in the honorary card (display only: ratings are unaffected).
+  const all = S.stats.ladder, ladder = bdayOn() ? all.filter(p => !isBday(p)) : all, region = S.data.settings.region;
   if (!ladder.length) return `<div class="card empty">No games yet.</div>`;
   const rest = ladder.slice(3);
-  return `<div class="card">${bdayOn() ? bdayHero(ladder) : ''}${viewPodium(ladder, region)}${rest.length ? `<table class="ladder">
+  return `<div class="card">${bdayOn() ? bdayHero(all) : ''}${viewPodium(ladder, region)}${rest.length ? `<table class="ladder">
     <thead><tr><th class="rk">#</th><th class="em"></th><th>Player</th><th class="r">W–L</th><th class="r">Rating</th></tr></thead>
     <tbody>${rest.map((p, j) => { const i = j + 3; return `<tr>
       <td class="rk">${i + 1}</td>

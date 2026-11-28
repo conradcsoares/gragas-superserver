@@ -10,6 +10,7 @@ const BIRTHDAY = {
   until: new Date(2026, 10, 29, 0, 0, 0), // midnight
 };
 const BDAY_RANK = { name: 'Main Character', color: '#ff6fb5' };
+const BDAY_POINTS = 10000; // shown on the honorary card only; the real rating keeps counting
 const bdayOn = () => { const t = Date.now(); return t >= BIRTHDAY.from.getTime() && t < BIRTHDAY.until.getTime(); };
 const isBday = p => bdayOn() && !!p && (keyOf(p.id) === keyOf(BIRTHDAY.id) || (p.alts || []).some(a => keyOf(a) === keyOf(BIRTHDAY.id)));
 function bdayLeft() {
@@ -59,7 +60,7 @@ function bdayHero(ladder) {
       <a class="bday-name" href="${playerHref(p.id)}">${esc(BIRTHDAY.name)}</a>
       <div class="bday-id">${esc(p.id)} · <span class="rank" style="--c:${BDAY_RANK.color}">${BDAY_RANK.name}</span></div>
       <p class="bday-msg">Happy birthday, ${esc(BIRTHDAY.name)}! Outranks even Ayanokoji.</p>
-      <div class="bday-foot"><span>👑 Birthday Main Character</span><button class="btn sm" data-act="bday-party">🎉 Celebrate again</button></div>
+      <div class="bday-foot"><span class="bday-pts num">👑 ${BDAY_POINTS}</span><button class="btn sm" data-act="bday-party">🎉 Celebrate again</button></div>
     </div>
   </div>`;
 }

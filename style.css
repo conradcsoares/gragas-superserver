@@ -522,3 +522,4 @@ label.aw select { width: auto; max-width: 140px; padding: 4px 8px; font-size: 13
 .bday-b3 { margin-top: 8px; font-size: clamp(13px, 3vw, 17px); font-weight: 700; color: #ffd36b; }
 .bday-skip { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; font-size: 12px; color: rgba(255,255,255,.5); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .bday-emb, .bday-name, .bday-hero::before, .bday-b2 { animation: none; } }
+.bday-pts { font-size: 26px; font-weight: 800; color: #ffd36b; text-shadow: 0 0 14px rgba(255,211,107,.45); }
