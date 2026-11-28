@@ -481,3 +481,44 @@ label.aw select { width: auto; max-width: 140px; padding: 4px 8px; font-size: 13
   .mem .rm { display: none; } /* tapping the row still removes the player; the ✕ is mostly a hover hint */
   .me-chip { max-width: 200px; }
 }
+
+/* Birthday mode (birthday.js) */
+.bday-hero { position: relative; display: flex; gap: 16px; align-items: center; padding: 16px; margin-bottom: 18px; border-radius: 12px;
+  background: radial-gradient(circle at 12% 40%, rgba(255,111,181,.22), transparent 55%), linear-gradient(135deg, #1c1430, #121a2c);
+  border: 1px solid transparent; background-clip: padding-box; box-shadow: 0 0 0 1px rgba(255,111,181,.55), 0 0 28px rgba(255,111,181,.18); overflow: hidden; }
+.bday-hero::before { content: ''; position: absolute; inset: -2px; border-radius: 13px; padding: 2px; pointer-events: none;
+  background: linear-gradient(90deg, #ff6fb5, #ffd36b, #6fd8ff, #7b5cff, #ff6fb5); background-size: 300% 100%; animation: bdayShine 6s linear infinite;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+@keyframes bdayShine { to { background-position: 300% 0; } }
+.bday-emb { width: 108px; height: 112px; flex-shrink: 0; animation: bdayBob 3s ease-in-out infinite; filter: drop-shadow(0 0 14px rgba(255,111,181,.5)); }
+@keyframes bdayBob { 50% { transform: translateY(-5px) rotate(-2deg); } }
+.bday-text { min-width: 0; flex: 1; }
+.bday-kicker { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #ffd36b; }
+.bday-name { display: inline-block; font-family: Cinzel, Georgia, serif; font-size: 34px; line-height: 1.1; text-decoration: none; font-weight: 700;
+  background: linear-gradient(90deg, #ff6fb5, #ffd36b, #6fd8ff, #ff6fb5); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: bdayShine 5s linear infinite; }
+.bday-id { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.bday-id .rank { margin-left: 4px; }
+.bday-msg { margin: 8px 0; font-size: 14px; color: var(--text); }
+.bday-foot { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; font-size: 13px; color: var(--muted); }
+.bday-foot b { color: var(--text); }
+.ladder td.em svg[aria-label="Main Character"] { width: 44px; height: 46px; }
+@media (max-width: 480px) {
+  .bday-hero { flex-direction: column; text-align: center; padding: 14px 12px; gap: 8px; }
+  .bday-emb { width: 92px; height: 96px; }
+  .bday-name { font-size: 30px; }
+  .bday-foot { justify-content: center; }
+}
+.bday-party { position: fixed; inset: 0; z-index: 90; cursor: pointer; background: rgba(5,6,14,0); transition: background .5s, opacity .6s; }
+.bday-party.show { background: rgba(5,6,14,.55); }
+.bday-party.out { opacity: 0; }
+.bday-party canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bday-banner { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%) scale(.6); opacity: 0; text-align: center; width: min(92vw, 760px); pointer-events: none;
+  transition: transform .7s cubic-bezier(.2, 1.6, .4, 1), opacity .5s; }
+.bday-party.show .bday-banner { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+.bday-b1 { font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: clamp(22px, 5vw, 44px); letter-spacing: .08em; text-transform: uppercase; color: #f0e6d2; text-shadow: 0 0 18px rgba(255,111,181,.7); }
+.bday-b2 { font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: clamp(56px, 15vw, 132px); line-height: 1.05;
+  background: linear-gradient(90deg, #ff6fb5, #ffd36b, #6fd8ff, #7b5cff, #ff6fb5); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: bdayShine 3s linear infinite; filter: drop-shadow(0 0 22px rgba(255,111,181,.55)); }
+.bday-b3 { margin-top: 8px; font-size: clamp(13px, 3vw, 17px); font-weight: 700; color: #ffd36b; }
+.bday-skip { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; font-size: 12px; color: rgba(255,255,255,.5); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .bday-emb, .bday-name, .bday-hero::before, .bday-b2 { animation: none; } }

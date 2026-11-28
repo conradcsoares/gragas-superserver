@@ -296,18 +296,18 @@ function viewLadder() {
   const { ladder } = S.stats, region = S.data.settings.region;
   if (!ladder.length) return `<div class="card empty">No games yet.</div>`;
   const rest = ladder.slice(3);
-  return `<div class="card">${viewPodium(ladder, region)}${rest.length ? `<table class="ladder">
+  return `<div class="card">${bdayOn() ? bdayHero(ladder) : ''}${viewPodium(ladder, region)}${rest.length ? `<table class="ladder">
     <thead><tr><th class="rk">#</th><th class="em"></th><th>Player</th><th class="r">W–L</th><th class="r">Rating</th></tr></thead>
     <tbody>${rest.map((p, j) => { const i = j + 3; return `<tr>
       <td class="rk">${i + 1}</td>
-      <td class="em">${emblemSvg(rankOf(p.rating, i))}</td>
+      <td class="em">${isBday(p) ? bdayEmblemSvg() : emblemSvg(rankOf(p.rating, i))}</td>
       <td class="pl"><a href="${playerHref(p.id)}" title="${esc(p.id)}: stats and rating history">${fullNameHtml(p.id)}</a>
-        <span class="rank" style="--c:${RANKS[rankOf(p.rating, i)].color}">${RANKS[rankOf(p.rating, i)].name}</span>${soloBadge(p)}
+        ${isBday(p) ? `<span class="rank" style="--c:${BDAY_RANK.color}">🎂 ${BDAY_RANK.name}</span>` : `<span class="rank" style="--c:${RANKS[rankOf(p.rating, i)].color}">${RANKS[rankOf(p.rating, i)].name}</span>`}${soloBadge(p)}
         ${p.alts.length ? `<div class="alts">alt: ${p.alts.map(a => esc(a)).join(', ')}</div>` : ''}</td>
       <td class="r num muted">${p.wins}–${p.losses}</td>
       <td class="r num"><span class="rating">${p.rating}</span>${lastHtml(p)}</td>
     </tr>`; }).join('')}</tbody></table>` : ''}
-    <div class="legend">${RANKS.map((r, i) => `<span class="lg" style="color:${r.color}">${emblemSvg(i)}<span>${r.name}<small>${rankRange(i)}</small></span></span>`).reverse().join('')}</div>
+    <div class="legend">${bdayOn() ? `<span class="lg" style="color:${BDAY_RANK.color}">${bdayEmblemSvg()}<span>${BDAY_RANK.name}<small>birthday</small></span></span>` : ''}${RANKS.map((r, i) => `<span class="lg" style="color:${r.color}">${emblemSvg(i)}<span>${r.name}<small>${rankRange(i)}</small></span></span>`).reverse().join('')}</div>
     ${(canEdit() && !S.showLinks) || (S.me?.admin && !S.showMeLinks) ? `<div class="row end" style="margin-top:10px;gap:16px">
       ${S.me?.admin && !S.showMeLinks ? '<button class="link" data-act="show-me-links">Player links</button>' : ''}
       ${canEdit() && !S.showLinks ? '<button class="link" data-act="show-links">Nicknames &amp; alt accounts</button>' : ''}</div>` : ''}</div>`;
@@ -330,7 +330,7 @@ function viewPodium(ladder, region) {
   return `<div class="podium">${order.map(i => {
     const p = ladder[i], ri = rankOf(p.rating, i), r = RANKS[ri];
     return `<a class="pod p${i + 1}" href="${playerHref(p.id)}" title="${esc(p.id)}: stats and rating history">
-      <div class="pod-emb">${emblemSvg(ri)}</div>
+      <div class="pod-emb">${isBday(p) ? bdayEmblemSvg() : emblemSvg(ri)}</div>
       <div class="pod-name">${esc(displayName(p))}</div>
       ${p.nick ? `<div class="pod-id">${esc(p.id)}</div>` : `<div class="pod-id">#${esc(p.id.split('#')[1])}</div>`}
       <div class="pod-rank" style="color:${r.color}">${r.name}</div>
@@ -1261,6 +1261,7 @@ document.addEventListener('click', async e => {
     case 'crown-pick': $('#crownFile').click(); break;
     case 'crown-adjust': adjustCrown(); break;
     case 'crown-reset': if (confirm('Go back to the drawn #1 emblem?')) resetCrown(); break;
+    case 'bday-party': bdayParty(); break;
     case 'show-links': S.showLinks = true; render(); $('#links')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); break;
     case 'hide-links': S.showLinks = false; render(); break;
     case 'add-link': addLink(); break;
