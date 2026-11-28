@@ -1,13 +1,14 @@
 'use strict';
 /* Birthday mode: one player is honorary #1 ("Main Character", above Ayanokoji) for one day.
- * Real ratings don't change. Everything here switches itself off at midnight (each viewer's local time).
+ * Real ratings don't change. Everything here switches itself off at midnight Central time.
  * To reuse for another birthday: change BIRTHDAY below. */
 
 const BIRTHDAY = {
   id: 'bladdeey#drain',
   name: 'Keyan',
-  from: new Date(2026, 10, 28, 0, 0, 0),  // Nov 28, 00:00
-  until: new Date(2026, 10, 29, 0, 0, 0), // midnight
+  // Central time (CST = UTC−6 in November), the same moment for every viewer wherever they are.
+  from: new Date('2026-11-28T00:00:00-06:00'),  // Nov 28, 00:00 CST
+  until: new Date('2026-11-29T00:00:00-06:00'), // midnight CST
 };
 const BDAY_RANK = { name: 'Main Character', color: '#ff6fb5' };
 const BDAY_POINTS = 10000; // shown on the honorary card only; the real rating keeps counting

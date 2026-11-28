@@ -296,11 +296,12 @@ function viewLadder() {
   // On the birthday, the birthday player sits only in the honorary card (display only: ratings are unaffected).
   const all = S.stats.ladder, ladder = bdayOn() ? all.filter(p => !isBday(p)) : all, region = S.data.settings.region;
   if (!ladder.length) return `<div class="card empty">No games yet.</div>`;
-  const rest = ladder.slice(3);
-  return `<div class="card">${bdayOn() ? bdayHero(all) : ''}${viewPodium(ladder, region)}${rest.length ? `<table class="ladder">
+  // Birthday: no podium; the birthday player is the honorary #1, so everyone else is listed from #2 (top of them gets Ayanokoji).
+  const bd = bdayOn(), first = bd ? 0 : 3, rest = ladder.slice(first);
+  return `<div class="card">${bd ? bdayHero(all) : viewPodium(ladder, region)}${rest.length ? `<table class="ladder">
     <thead><tr><th class="rk">#</th><th class="em"></th><th>Player</th><th class="r">W–L</th><th class="r">Rating</th></tr></thead>
-    <tbody>${rest.map((p, j) => { const i = j + 3; return `<tr>
-      <td class="rk">${i + 1}</td>
+    <tbody>${rest.map((p, j) => { const i = j + first; return `<tr>
+      <td class="rk">${i + (bd ? 2 : 1)}</td>
       <td class="em">${isBday(p) ? bdayEmblemSvg() : emblemSvg(rankOf(p.rating, i))}</td>
       <td class="pl"><a href="${playerHref(p.id)}" title="${esc(p.id)}: stats and rating history">${fullNameHtml(p.id)}</a>
         ${isBday(p) ? `<span class="rank" style="--c:${BDAY_RANK.color}">🎂 ${BDAY_RANK.name}</span>` : `<span class="rank" style="--c:${RANKS[rankOf(p.rating, i)].color}">${RANKS[rankOf(p.rating, i)].name}</span>`}${soloBadge(p)}
