@@ -52,14 +52,13 @@ function bdayEmblemSvg(cls = 'emb') {
 function bdayHero(ladder) {
   const p = ladder.find(isBday);
   if (!p) return '';
-  const place = ladder.indexOf(p) + 1, real = RANKS[rankOf(p.rating, place - 1)];
   return `<div class="bday-hero">
     <div class="bday-emb">${bdayEmblemSvg()}</div>
     <div class="bday-text">
       <div class="bday-kicker">🎂 Honorary #1 of the Superserver</div>
       <a class="bday-name" href="${playerHref(p.id)}">${esc(BIRTHDAY.name)}</a>
       <div class="bday-id">${esc(p.id)} · <span class="rank" style="--c:${BDAY_RANK.color}">${BDAY_RANK.name}</span></div>
-      <p class="bday-msg">Happy birthday, ${esc(BIRTHDAY.name)}! Outranks even Ayanokoji. Real rating: ${p.rating} (${real.name}, #${place}). Today it doesn't matter.</p>
+      <p class="bday-msg">Happy birthday, ${esc(BIRTHDAY.name)}! Outranks even Ayanokoji.</p>
       <div class="bday-foot"><span>👑 Birthday Main Character</span><button class="btn sm" data-act="bday-party">🎉 Celebrate again</button></div>
     </div>
   </div>`;
