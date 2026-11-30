@@ -68,7 +68,7 @@ no Reissue, Admin can't be unticked. If the clipboard refuses, the link shows in
   winner, MVP/ACE, save).
 - Player list is alphabetical and never moves; tapping toggles a player on/off a team (gold = picked, blue/red edge = team).
 - Team boxes show average, "+win / −loss" (ladder Elo), member ratings and Solo/Duo badges.
-- **Adjusted | Normal** segmented switch next to ⚖ Balance (only when ranks are loaded), remembered per device.
+- **Normal | Adjusted** segmented switch next to ⚖ Balance (only when ranks are loaded); Normal is the default, a choice is remembered per device.
 - **Roles, like a League lobby:** each member row starts with a small role picker (Top/Jg/Mid/ADC/Sup/—). Rows
   are shown Top → Support, players without a role last. Anyone can switch roles freely: two players on one role
   (red picker) or a missing role ("No Mid, Support" under the team header) is allowed, only flagged. Picker colour:

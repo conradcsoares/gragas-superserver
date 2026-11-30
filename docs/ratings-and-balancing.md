@@ -49,7 +49,7 @@ Ranks never change the ladder. They only feed balancing.
   ladder rating; someone not on the ladder yet uses their estimate (or 1000).
 - `BLEND_K = 25` (rank share 100% at 0 games, 76% at 8, 60% at 17, 50% at 25), passed as `blendRatings(stats, ranks, k)`.
 - **Adjusted / Normal** (team screen switch, per device in `cl.balMode`): `balRatingOf(id)` returns the blend in
-  Adjusted (default) and the ladder rating in Normal. Team boxes show the rating in use (hover shows both); "+/−"
+  Adjusted and the ladder rating in Normal (the default; the owner switched it from Adjusted on 2026-11-30). Team boxes show the rating in use (hover shows both); "+/−"
   always uses ladder ratings. There is deliberately no adjusted Rankings tab.
 
 ## Roles in balancing (`balanceTeams()`, `bestRoles()`, `roleCost()` in `core.js`)

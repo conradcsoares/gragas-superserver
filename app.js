@@ -52,8 +52,8 @@ const opgg = (id, region) => {
 const S = { showLinks: false, importing: null, data: null, base: null, baseData: null, loadedAt: 0, dirty: false, remoteChanged: false, stats: null, form: (f => (f && Array.isArray(f.results) ? f : null))(store.get(LS.form)), askKey: false, showAll: false, busy: false, page: null,
   // me: who this device is logged in as ({ code, player, admin }; player is unknown until whoami answers).
   me: (m => (m && m.code ? m : null))(store.get(LS.me)), meMenu: false,
-  // Team balancing: 'adjusted' (ladder rating nudged by Solo/Duo rank) or 'normal' (ladder rating only).
-  mode: store.get(LS.mode) === 'normal' ? 'normal' : 'adjusted',
+  // Team balancing: 'normal' (ladder rating only, the default) or 'adjusted' (ladder rating nudged by Solo/Duo rank).
+  mode: store.get(LS.mode) === 'adjusted' ? 'adjusted' : 'normal',
   roleRows: [], roles: {}, roleDraft: null, meLinks: null, showMeLinks: false, linkShown: null };
 store.del(LS.picker); // the old separate Balance screen's saved state
 
@@ -486,7 +486,7 @@ function refreshBal() {
   return false;
 }
 function setMode(mode) {
-  S.mode = mode === 'normal' ? 'normal' : 'adjusted'; store.set(LS.mode, S.mode);
+  S.mode = mode === 'adjusted' ? 'adjusted' : 'normal'; store.set(LS.mode, S.mode);
   if (S.form && refreshBal()) return;
   if (S.form) saveFormState();
   render();
@@ -597,7 +597,7 @@ function viewForm() {
       ${last ? '<button class="btn sm" data-act="last-teams">↺ Same teams as last game</button>' : ''}
       ${f.blue.length || f.red.length ? '<button class="btn sm" data-act="swap">⇄ Swap</button><button class="btn sm" data-act="clear-teams">Clear</button>' : ''}
       ${canBalance(f) ? '<button class="btn sm gold" data-act="balance">⚖ Balance</button>' : ''}
-      ${canBalance(f) && S.ranks ? `<span class="seg" role="group" aria-label="Ratings ⚖ Balance uses">${[['adjusted', 'Adjusted', 'Ladder ratings nudged by Solo/Duo rank (most for players with few games)'], ['normal', 'Normal', 'Ladder ratings only']].map(([m, label, tip]) =>
+      ${canBalance(f) && S.ranks ? `<span class="seg" role="group" aria-label="Ratings ⚖ Balance uses">${[['normal', 'Normal', 'Ladder ratings only'], ['adjusted', 'Adjusted', 'Ladder ratings nudged by Solo/Duo rank (most for players with few games)']].map(([m, label, tip]) =>
         `<button class="${S.mode === m ? 'on' : ''}" data-act="bal-mode" data-mode="${m}" aria-pressed="${S.mode === m}" title="${tip}">${label}</button>`).join('')}</span>` : ''}
       ${[...f.blue, ...f.red].some(prefsOf) && (f.blue.length === 5 || f.red.length === 5) ? '<button class="btn sm" data-act="auto-roles" title="Give everyone the role they like most, team by team">Auto roles</button>' : ''}</div>
       <p class="hint" style="margin:0 0 12px">${hint}</p>` : ''}
