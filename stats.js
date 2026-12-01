@@ -207,7 +207,7 @@ function viewHistory() {
 // ---------- player page ----------
 function viewPlayer(k) {
   const { P, ladder, ordered } = S.stats, p = P[k];
-  if (!p) return `<div class="card"><a class="link" href="#rankings">← Rankings</a><p class="muted">No player with that name has played a game yet.</p></div>`;
+  if (!p) return `<div class="card"><p class="muted">No player with that name has played a game yet.</p></div>`;
   const place = ladder.indexOf(p), shownRank = RANKS[rankOf(p.rating, place)];
   const h = p.hist, games = h.length, lastE = h[h.length - 1];
   const pct = (w, n) => (n ? Math.round((100 * w) / n) : 0);
@@ -235,7 +235,6 @@ function viewPlayer(k) {
   const award = e => (e.award === 'mvp' ? '<span class="mvp">★ MVP</span>' : e.award === 'ace' ? '<span class="ace">◆ ACE</span>' : '');
   const [name, tag] = p.id.split('#');
   return `<div class="card phead">
-    <a class="link small" href="#rankings">← Rankings</a>
     <div class="ph-top">
       <div style="min-width:0">
         <div class="lbl">Player</div>

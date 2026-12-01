@@ -269,9 +269,18 @@ function route() {
   if (!id) S.tab = TABS.some(([k]) => k === t) ? t : 'rankings';
 }
 route();
+// Remember how far down each tab was scrolled, so going back (← Back, the tabs, or the browser's back button)
+// lands where you left off instead of at the top. Player pages always open at the top.
+const viewKey = () => (S.page ? `p:${S.page}` : S.tab);
+const scrollMemo = {};
+let scrollRaf = 0;
+window.addEventListener('scroll', () => {
+  if (scrollRaf) return;
+  scrollRaf = requestAnimationFrame(() => { scrollRaf = 0; scrollMemo[viewKey()] = window.scrollY; });
+}, { passive: true });
 window.addEventListener('hashchange', () => {
   if (takeMeHash()) { S.me = store.get(LS.me); checkMe(); return; }
-  route(); if (S.data) { render(); window.scrollTo(0, 0); }
+  route(); if (S.data) { render(); window.scrollTo(0, S.page ? 0 : scrollMemo[viewKey()] || 0); }
 });
 function render() {
   const st = S.data.settings;
@@ -282,14 +291,17 @@ function render() {
   renderBanner();
   renderMe();
   const tab = { rankings: () => viewLadder() + (S.showMeLinks && S.me?.admin ? viewMeLinks() : '') + (S.showLinks && canEdit() ? viewLinks() : ''), history: viewHistory, games: viewGames }[S.tab] || viewLadder;
-  $('#view').innerHTML = (S.askKey ? viewKeyBox() : '') + viewMeFresh() + (S.page ? viewPlayer(keyOf(resolveId(S.page)))
+  $('#view').innerHTML = (S.askKey ? viewKeyBox() : '') + viewMeFresh() + (S.page
+    ? viewTabs() + backLink() + viewPlayer(keyOf(resolveId(S.page)))
     : (S.form ? viewForm() : '') + viewTabs() + tab());
   drawCharts();
 }
 
+// Back to the tab you came from (Rankings when the page was opened straight from a link).
+function backLink() { const [k, label] = TABS.find(([t]) => t === S.tab) || TABS[0]; return `<a class="back" href="#${k}">← Back to ${label}</a>`; }
 function viewTabs() {
   return `<nav class="tabs" aria-label="Sections">${TABS.map(([k, label]) =>
-    `<a class="tab ${S.tab === k ? 'on' : ''}" href="#${k}" ${S.tab === k ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>`;
+    `<a class="tab ${S.tab === k && !S.page ? 'on' : ''}" href="#${k}" ${S.tab === k && !S.page ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>`;
 }
 
 function viewLadder() {

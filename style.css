@@ -31,7 +31,8 @@ button, input, select { font: inherit; color: inherit; }
 .neg { color: var(--loss); }
 
 .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 28px 0 20px; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; }
+.brand:hover h1 { color: #fff; }
 h1 { margin: 0; font-family: Cinzel, Georgia, serif; font-size: 24px; color: var(--gold-hi); letter-spacing: .02em; overflow-wrap: anywhere; }
 h2 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 600; }
 
@@ -523,3 +524,8 @@ label.aw select { width: auto; max-width: 140px; padding: 4px 8px; font-size: 13
 .bday-skip { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; font-size: 12px; color: rgba(255,255,255,.5); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .bday-emb, .bday-name, .bday-hero::before, .bday-b2 { animation: none; } }
 .bday-pts { font-size: 26px; font-weight: 800; color: #ffd36b; text-shadow: 0 0 14px rgba(255,211,107,.45); }
+
+/* Navigation: the tab bar stays on every page and sticks to the top while scrolling */
+.tabs { position: sticky; top: 0; z-index: 30; background: var(--bg); margin-left: -16px; margin-right: -16px; padding: 0 16px; }
+.back { display: inline-flex; align-items: center; gap: 4px; margin: -6px 0 12px; color: var(--gold); font-weight: 600; font-size: 14px; text-decoration: none; }
+.back:hover { color: var(--gold-hi); text-decoration: underline; }

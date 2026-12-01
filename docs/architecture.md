@@ -41,6 +41,11 @@ No server of our own. Everything runs in the visitor's browser; outside services
 
 The team screen (`S.form`) renders above the tab bar on any tab. Opening it from a player page jumps back to the tabs.
 
+The tab bar shows on every view, player pages included (no tab marked current there), and sticks to the top while
+scrolling. Player pages add "← Back to <tab>" (`backLink()`, Rankings when opened straight from a link). The header
+title links to `#rankings`. Each tab's scroll position is remembered (`scrollMemo`), so coming back via ← Back, a tab
+or the browser's back button lands where you left off; player pages always open at the top.
+
 ## Loading the ladder
 
 `load()` → `fetchLive()` reads `data/league.json` through the **GitHub Contents API** (authenticated with the token if
